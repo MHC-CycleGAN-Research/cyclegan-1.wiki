@@ -36,6 +36,7 @@ solves for the mean and variance of the input x. The mean and variance are calcu
             return out
 
 === function 3. General Conv2D
+Here is an illustration of how convolution layers work: https://github.com/MHC-CycleGAN-Research/conv_arithmetic 
 
     def general_conv2d(inputconv, o_d=64, f_h=7, f_w=7, s_h=1, s_w=1, stddev=0.02,
                        padding="VALID", name="conv2d", do_norm=True, do_relu=True,
@@ -62,6 +63,22 @@ solves for the mean and variance of the input x. The mean and variance are calcu
             return conv
 
 === function 4. General Deconv2D
+Here is an illustration of how deconvolution layers work: https://github.com/MHC-CycleGAN-Research/conv_arithmetic The need for transposed convolutions generally arises from the desire to use a transformation going in the opposite direction of a normal convolution, to project feature maps to a higher-dimensional space, while keeping the connectivity pattern of the convolution.
+
+Transposed convolutions – also called fractionally strided convolutions – work by swapping the forward and backward passes of a convolution. One way to put it is to note that the kernel defines a convolution, but whether it’s a direct convolution or a transposed convolution is determined by how the forward and backward passes are computed. The transposed convolution operation can be thought of as the gradient of some convolution with respect to its input, which is usually how transposed convolutions are implemented in practice.
+
+Finally note that it is always possible to implement a transposed convolution with a direct convolution. The disadvantage is that it usually involves adding many columns and rows of zeros to the input, resulting in a much less efficient implementation.
+
+Image ---> convolution ---> Result
+
+Result ---> transposed convolution ---> "originalish Image"
+
+Sometimes you save some values along the convolution path and reuse that information when "going back": That's probably the reason why it's wrongly called a "deconvolution". However, it does have something to do with the matrix transpose of the convolution (C^T), hence the more appropriate name "transposed convolution". So it makes a lot of sense when considering computing cost. The transpose (or more generally, the Hermitian or conjugate transpose) of a filter is simply the matched filter[3]. This is found by time reversing the kernel and taking the conjugate of all the values[2].
+
+Here are the references.
+[1]. http://deeplearning.net/software/theano_versions/dev/tutorial/conv_arithmetic.html
+[2]. http://deeplearning.net/software/theano_versions/dev/tutorial/conv_arithmetic.html#transposed-convolution-arithmetic
+[3]. https://en.wikipedia.org/wiki/Matched_filter
 
     def general_deconv2d(inputconv, outshape, o_d=64, f_h=7, f_w=7, s_h=1, s_w=1,
                          stddev=0.02, padding="VALID", name="deconv2d",
